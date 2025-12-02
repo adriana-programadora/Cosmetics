@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assy Cosmetics - Tu rostro, tu mejor lienzo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe6f2;
+            color: #5a3e5c;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fondo con brillos dorados */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.15) 1px, transparent 2px),
+                radial-gradient(circle at 60% 70%, rgba(255, 215, 0, 0.1) 1px, transparent 2px),
+                radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.2) 1px, transparent 2px),
+                radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 1px, transparent 2px),
+                radial-gradient(circle at 10% 90%, rgba(255, 215, 0, 0.15) 1px, transparent 2px);
+            background-size: 300px 300px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header y navegación */
+        header {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.95) 0%, rgba(255, 105, 180, 0.95) 100%);
+            padding: 20px 0;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 1rem;
+            color: #ffd700;
+            margin-top: 5px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-main i {
+            color: #ffd700;
+            margin-right: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffd700;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sección hero */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(45deg, rgba(255, 182, 193, 0.3), rgba(255, 105, 180, 0.2));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: glitter 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes glitter {
+            0% { transform: rotate(0deg) translateX(0); }
+            100% { transform: rotate(360deg) translateX(0); }
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            color: #d1478c;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slogan {
+            font-size: 1.8rem;
+            color: #ff69b4;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #7a4d7c;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            color: #8b2252;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.6);
+            color: #5a0f2d;
+        }
+
+        /* Sección productos */
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #d1478c;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, #ff69b4, #ffd700);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 30px 0 80px;
+        }
+
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #ff69b4, #ffd700);
+        }
+
+        .product-img-container {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background-color: #fff5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(255, 215, 0, 0.9);
+            color: #8b2252;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .upload-btn:hover {
+            background-color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .default-img-placeholder {
+            color: #ffb6c1;
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: #d1478c;
+            margin-bottom: 8px;
+            min-height: 60px;
+        }
+
+        .product-use {
+            font-size: 0.9rem;
+            color: #ff69b4;
+            margin-bottom: 10px;
+            font-style: italic;
+            min-height: 40px;
+        }
+
+        .product-price {
+            color: #ff69b4;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .product-price span {
+            color: #ffd700;
+            font-size: 1.5rem;
+        }
+
+        /* Modal para editar imágenes */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d1478c;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #d1478c;
+            cursor: pointer;
+        }
+
+        .image-preview-container {
+            width: 100%;
+            height: 250px;
+            margin-bottom: 20px;
+            border: 2px dashed #ffb6c1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #fff9fb;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .quality-slider-container {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #fff9fb;
+            border-radius: 8px;
+        }
+
+        .quality-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #5a3e5c;
+        }
+
+        .quality-slider {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: linear-gradient(to right, #ffb6c1, #ff69b4);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .quality-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffd700;
+            cursor: pointer;
+            border: 2px solid #8b2252;
+        }
+
+        .quality-value {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #ff69b4;
+            margin-top: 5px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+        }
+
+        .cancel-btn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* Sección tutoriales */
+        .tutorials {
+            background-color: rgba(255, 182, 193, 0.1);
+            padding: 80px 0;
+        }
+
+        .tutorial-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tutorial-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .tutorial-card:hover {
+            transform: scale(1.05);
+        }
+
+        .tutorial-video {
+            height: 180px;
+            background-color: #ffd700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d1478c;
+            font-size: 4rem;
+        }
+
+        .tutorial-info {
+            padding: 20px;
+        }
+
+        .tutorial-info h3 {
+            color: #d1478c;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #ff69b4, #d1478c);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            color: #ffd700;
+            width: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #ffd700;
+            color: #d1478c;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .slogan {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .logo-main {
+                font-size: 2.2rem;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .slogan {
+                font-size: 1.3rem;
+            }
+            
+            .products {
+                grid-template-columns: 1fr;
+            }
+            
+            .tutorial-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Efectos de brillo dorado adicionales */
+        .gold-shine {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .pink-glow {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .highlight {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+        
+        .whatsapp-link {
+            color: #25D366 !important;
+        }
+        
+        .storage-info {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ff69b4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-main">
+                        <i class="fas fa-star"></i>
+                        Assy
+                    </div>
+                    <div class="logo-sub">cosmetics</div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#tutoriales">Tutoriales</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Assy Cosmetics</h1>
+            <div class="slogan">Tu rostro, tu mejor lienzo</div>
+            <p>✨ ¿Lista para robar miradas? ✨ Descubre los productos que todas las chicas cool están usando. ¡Haz que cada día sea una oportunidad para brillar y expresar tu estilo único!</p>
+            <a href="#productos" class="btn">¡Quiero mi Look Perfecto! <i class="fas fa-sparkles"></i></a>
+        </div>
+    </section>
+
+    <!-- Sección Productos -->
+    <section id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="storage-info" id="storageInfo">
+                <!-- La información de almacenamiento se mostrará aquí -->
+            </div>
+            <div class="products">
+                <!-- Los productos se generarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Tutoriales -->
+    <section class="tutorials" id="tutoriales">
+        <div class="container">
+            <h2 class="section-title">Aprende con Nosotras</h2>
+            <div class="tutorial-list">
+                <!-- Tutorial 1 -->
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>Glow para Fotos Perfectas</h3>
+                        <p>Domina el arte del maquillaje que brilla en Instagram. ¡Tips para lucir increíble en cada foto!</p>
+                    </div>
+                </div>
+                
+                <!-- Tutorial 2 -->
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>Makeup Express para el Día</h3>
+                        <p>¿Siempre vas tarde? Aprende un maquillaje completo en 10 minutos. ¡Efecto wow garantizado!</p>
+                    </div>
+                </div>
+                
+                <!-- Tutorial 3 -->
+                <div class="tutorial-card">
+                    <div class="tutorial-video">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="tutorial-info">
+                        <h3>Contorno para Principiantes</h3>
+                        <p>Deja de complicarte. Guía fácil para definir tus rasgos como una profesional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Columna 1 -->
+                <div class="footer-column">
+                    <h3>Assy Cosmetics</h3>
+                    <p>Tu marca de maquillaje favorita. Creemos que cada rostro es una obra de arte y queremos ayudarte a crear la tuya.</p>
+                    <div class="social-icons">
+                        <a href="https://wa.me/3881019267" target="_blank" class="whatsapp-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://instagram.com/ass_cosmetics_ch" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Columna 2 -->
+                <div class="footer-column">
+                    <h3>Explora</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#tutoriales">Tutoriales</a></li>
+                        <li><a href="#">Novedades</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Columna 3 -->
+                <div class="footer-column">
+                    <h3>Contáctanos</h3>
+                    <ul class="footer-links">
+                        <li><i class="fab fa-whatsapp"></i> 
+                            <a href="https://wa.me/3881019267" target="_blank" class="whatsapp-link">
+                                WhatsApp: 388-1019267
+                            </a>
+                        </li>
+                        <li><i class="fab fa-instagram"></i> 
+                            <a href="https://instagram.com/ass_cosmetics_ch" target="_blank">
+                                Instagram: @ass_cosmetics_ch
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Assy Cosmetics. Todos los derechos reservados. | Creado con <i class="fas fa-heart" style="color:#ffd700;"></i> para que brilles cada día.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para subir imágenes -->
+    <div class="modal-overlay" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Subir Imagen del Producto</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="image-preview-container" id="imagePreviewContainer">
+                <i class="fas fa-image default-img-placeholder" id="placeholderIcon"></i>
+                <img src="" alt="Vista previa" class="image-preview" id="imagePreview" style="display: none;">
+            </div>
+            
+            <div class="quality-slider-container">
+                <div class="quality-label">
+                    <span>Calidad de imagen:</span>
+                    <span id="qualityValue">70%</span>
+                </div>
+                <input type="range" min="10" max="100" value="70" class="quality-slider" id="qualitySlider">
+                <div class="quality-value">
+                    Más baja = Más imágenes puedes guardar | Más alta = Mejor calidad
+                </div>
+            </div>
+            
+            <input type="file" id="imageUpload" accept="image/*" class="file-input">
+            <div class="modal-actions">
+                <button class="modal-btn cancel-btn" id="cancelBtn">Cancelar</button>
+                <button class="modal-btn save-btn" id="selectImageBtn">Seleccionar Imagen</button>
+                <button class="modal-btn save-btn" id="saveImageBtn" style="display: none;">Guardar Imagen</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos
+        const productos = [
+            { id: 1, nombre: "Banditas para cabello", precio: 35, uso: "Accesorio práctico y bonito para peinados", descripcion: "Bandas elásticas de alta calidad en varios colores para todo tipo de cabello." },
+            { id: 2, nombre: "Gel de Ceja Belleza Azteca", precio: 55, uso: "Define y fija tus cejas perfectamente", descripcion: "Gel fijador de larga duración para cejas perfectamente definidas todo el día." },
+            { id: 3, nombre: "Gloss Serum PHAT Italia Deluxe", precio: 55, uso: "Labios hidratados con efecto volumizador", descripcion: "Suero labial que hidrata profundamente mientras da volumen natural." },
+            { id: 4, nombre: "Mascara de pestañas Prosa", precio: 60, uso: "Pestañas largas y voluminosas", descripcion: "Máscara de pestañas que alarga y da volumen sin grumos." },
+            { id: 5, nombre: "Gloss Italia Deluxe Brillo", precio: 70, uso: "Labios con brillo intenso y duración prolongada", descripcion: "Brillo labial con efecto espejo y acabado brillante que dura horas." },
+            { id: 6, nombre: "Gloss Italia Deluxe Voluminizador", precio: 70, uso: "Aumenta el volumen de tus labios naturalmente", descripcion: "Gloss con efecto plumping que aumenta el volumen labial al instante." },
+            { id: 7, nombre: "Corrector de Bissu", precio: 74, uso: "Cubre imperfecciones con alta cobertura", descripcion: "Corrector cremoso de alta cobertura para ojeras e imperfecciones." },
+            { id: 8, nombre: "Bálsamo labial llavero Fruity Dose", precio: 74, uso: "Hidratación labial con práctico llavero", descripcion: "Bálsamo labial con aromas frutales y diseño de llavero para llevar siempre contigo." },
+            { id: 9, nombre: "Bote de esponjas (12 pzs)", precio: 75, uso: "Aplicación profesional de base y corrector", descripcion: "Sponges de alta calidad para aplicación perfecta de base de maquillaje." },
+            { id: 10, nombre: "LipOil Pink Up Brillo labial mágico", precio: 75, uso: "Brillo labial con efecto cambiante", descripcion: "Aceite labial con brillo que cambia de color según tu pH personal." },
+            { id: 11, nombre: "Delineador de Ojos Italia Deluxe Eyeliner Dorado", precio: 79, uso: "Delineado perfecto con efecto dorado", descripcion: "Delineador líquido de precisión con pigmentos dorados para un look glamoroso." },
+            { id: 12, nombre: "Pink Up Corrector de Larga Duración, hidrata tono Green", precio: 80, uso: "Neutraliza enrojecimientos y cubre imperfecciones", descripcion: "Corrector verde que neutraliza rojeces mientras hidrata la piel." },
+            { id: 13, nombre: "Tinta Labios y Mejillas Italia Deluxe PHAT", precio: 85, uso: "Color versátil para labios y mejillas", descripcion: "Tinta de larga duración que puedes usar tanto en labios como en mejillas." },
+            { id: 14, nombre: "Primer de Rostro Pink Up Matifica", precio: 110, uso: "Prepara la piel y controla el brillo", descripcion: "Primer matificante que suaviza poros y controla el brillo facial." },
+            { id: 15, nombre: "Rubor Líquido Pink Up", precio: 114, uso: "Color natural y fresco para tus mejillas", descripcion: "Rubor líquido de fácil aplicación que da un toque fresco y natural." },
+            { id: 16, nombre: "Pink Up Polvo Compacto HD Matificante, Pieles Mixtas Color Transparente", precio: 119, uso: "Fijación y control de brillo para pieles mixtas", descripcion: "Polvo compacto HD que matifica sin marcar líneas de expresión." },
+            { id: 17, nombre: "Base de Maquillaje en Crema Baby Cream", precio: 120, uso: "Cobertura suave con acabado natural", descripcion: "Base en crema de textura ligera que unifica el tono con acabado natural." },
+            { id: 18, nombre: "Contorno Líquido Fawless Stay Sculpt Up Beauty Creations", precio: 150, uso: "Define y esculpe tus rasgos faciales", descripcion: "Contorno líquido de fácil difuminado para esculpir pómulos, nariz y mandíbula." },
+            { id: 19, nombre: "Iluminador Flawless Stay Final Finish Baked Beauty Creations", precio: 160, uso: "Brillo celestial para puntos de luz", descripcion: "Iluminador horneado que da un brillo intenso y duradero a pómulos, frente y nariz." }
+        ];
+
+        // Variables globales
+        let currentProductId = null;
+        let selectedImage = null;
+        let imageQuality = 0.7; // Calidad por defecto 70%
+
+        // Crear efectos de brillo dorado dinámicos
+        function createSparkles() {
+            const colors = ['rgba(255, 215, 0, 0.3)', 'rgba(255, 105, 180, 0.2)', 'rgba(255, 182, 193, 0.2)'];
+            
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('gold-shine');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 100 + 50;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                
+                // Posición aleatoria
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                
+                // Color aleatorio
+                const colorIndex = Math.floor(Math.random() * colors.length);
+                sparkle.style.background = `radial-gradient(circle, ${colors[colorIndex]} 0%, transparent 70%)`;
+                
+                // Animación
+                sparkle.style.animation = `moveSparkle ${Math.random() * 20 + 10}s linear infinite`;
+                
+                document.body.appendChild(sparkle);
+            }
+        }
+
+        // Comprimir imagen para reducir tamaño
+        function compressImage(imageData, quality = 0.7, maxWidth = 800) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    
+                    // Redimensionar si es muy grande
+                    if (width > maxWidth) {
+                        height = (height * maxWidth) / width;
+                        width = maxWidth;
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    // Convertir a formato JPEG con calidad ajustable
+                    const compressedData = canvas.toDataURL('image/jpeg', quality);
+                    resolve(compressedData);
+                };
+                img.src = imageData;
+            });
+        }
+
+        // Calcular tamaño de almacenamiento usado
+        function calculateStorageUsed() {
+            let totalSize = 0;
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('assy_product_')) {
+                    const value = localStorage.getItem(key);
+                    totalSize += (value.length * 2) / 1024; // Tamaño en KB
+                }
+            }
+            return totalSize;
+        }
+
+        // Mostrar información de almacenamiento
+        function updateStorageInfo() {
+            const storageInfo = document.getElementById('storageInfo');
+            const usedKB = calculateStorageUsed();
+            const usedMB = (usedKB / 1024).toFixed(2);
+            const maxMB = 5; // localStorage típicamente tiene 5-10MB
+            
+            let color = '#25D366'; // Verde
+            if (usedMB > maxMB * 0.8) color = '#FFD700'; // Amarillo
+            if (usedMB > maxMB * 0.9) color = '#FF69B4'; // Rosa
+            if (usedMB > maxMB) color = '#FF0000'; // Rojo
+            
+            storageInfo.innerHTML = `
+                <div style="display: inline-block; padding: 5px 15px; border-radius: 20px; background-color: rgba(255, 255, 255, 0.8);">
+                    <i class="fas fa-database" style="color: ${color};"></i>
+                    Almacenamiento usado: <strong>${usedMB} MB</strong> de ~5MB disponibles
+                    <br><small>Usa el control deslizante para ajustar la calidad y guardar más imágenes</small>
+                </div>
+            `;
+        }
+
+        // Guardar imagen comprimida en localStorage
+        async function saveImageToStorage(productId, imageData) {
+            try {
+                // Comprimir la imagen antes de guardar
+                const compressedData = await compressImage(imageData, imageQuality);
+                localStorage.setItem(`assy_product_${productId}`, compressedData);
+                console.log(`Imagen comprimida guardada para producto ${productId}`);
+                updateStorageInfo();
+                return true;
+            } catch (e) {
+                console.error("Error al guardar la imagen:", e);
+                
+                // Intentar con calidad más baja si hay error
+                if (e.name === 'QuotaExceededError') {
+                    alert("El almacenamiento está casi lleno. Reduciendo calidad de imagen para poder guardar...");
+                    try {
+                        const compressedData = await compressImage(imageData, 0.3); // Calidad muy baja
+                        localStorage.setItem(`assy_product_${productId}`, compressedData);
+                        updateStorageInfo();
+                        return true;
+                    } catch (e2) {
+                        alert("No se pudo guardar la imagen. Intenta con una imagen más pequeña o elimina algunas imágenes antiguas.");
+                        return false;
+                    }
+                }
+                return false;
+            }
+        }
+
+        // Cargar imagen desde localStorage
+        function loadImageFromStorage(productId) {
+            return localStorage.getItem(`assy_product_${productId}`);
+        }
+
+        // Limpiar imágenes antiguas si es necesario
+        function cleanupOldImages() {
+            const keysToRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('assy_product_')) {
+                    keysToRemove.push(key);
+                }
+            }
+            
+            // Si tenemos muchas imágenes, eliminamos las más antiguas
+            if (keysToRemove.length > 30) {
+                // Eliminar las primeras 10 imágenes
+                for (let i = 0; i < 10 && i < keysToRemove.length; i++) {
+                    localStorage.removeItem(keysToRemove[i]);
+                }
+                console.log("Se eliminaron 10 imágenes antiguas para liberar espacio");
+            }
+        }
+
+        // Generar productos en la página
+        function renderProducts() {
+            const productsContainer = document.querySelector('.products');
+            productsContainer.innerHTML = '';
+            
+            productos.forEach(product => {
+                const imageData = loadImageFromStorage(product.id);
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.dataset.id = product.id;
+                
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'product-img-container';
+                
+                const img = document.createElement('img');
+                img.className = 'product-img';
+                img.alt = product.nombre;
+                
+                if (imageData) {
+                    img.src = imageData;
+                } else {
+                    // Imagen por defecto basada en el tipo de producto
+                    if (product.nombre.includes('labial') || product.nombre.includes('Gloss') || product.nombre.includes('Lip')) {
+                        img.style.backgroundColor = '#ffb6c1';
+                    } else if (product.nombre.includes('Ceja') || product.nombre.includes('pestañas') || product.nombre.includes('Delineador')) {
+                        img.style.backgroundColor = '#ffd700';
+                    } else if (product.nombre.includes('Corrector') || product.nombre.includes('Base') || product.nombre.includes('Primer')) {
+                        img.style.backgroundColor = '#fff0f5';
+                    } else {
+                        img.style.backgroundColor = '#ffc0cb';
+                    }
+                    
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'default-img-placeholder';
+                    placeholder.innerHTML = '<i class="fas fa-magic"></i>';
+                    imgContainer.appendChild(placeholder);
+                }
+                
+                imgContainer.appendChild(img);
+                
+                const uploadBtn = document.createElement('button');
+                uploadBtn.className = 'upload-btn';
+                uploadBtn.title = 'Cambiar imagen';
+                uploadBtn.innerHTML = '<i class="fas fa-camera"></i>';
+                uploadBtn.addEventListener('click', () => openImageModal(product.id));
+                
+                imgContainer.appendChild(uploadBtn);
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'product-content';
+                
+                const title = document.createElement('h3');
+                title.className = 'product-title';
+                title.textContent = product.nombre;
+                
+                const use = document.createElement('div');
+                use.className = 'product-use';
+                use.textContent = product.uso;
+                
+                const price = document.createElement('p');
+                price.className = 'product-price';
+                price.innerHTML = `$${product.precio} <span>✦</span>`;
+                
+                const description = document.createElement('p');
+                description.textContent = product.descripcion;
+                
+                contentDiv.appendChild(title);
+                contentDiv.appendChild(use);
+                contentDiv.appendChild(price);
+                contentDiv.appendChild(description);
+                
+                productCard.appendChild(imgContainer);
+                productCard.appendChild(contentDiv);
+                
+                productsContainer.appendChild(productCard);
+            });
+        }
+
+        // Modal para subir imágenes
+        function openImageModal(productId) {
+            currentProductId = productId;
+            selectedImage = null;
+            
+            const modal = document.getElementById('imageModal');
+            const imagePreview = document.getElementById('imagePreview');
+            const placeholderIcon = document.getElementById('placeholderIcon');
+            const selectImageBtn = document.getElementById('selectImageBtn');
+            const saveImageBtn = document.getElementById('saveImageBtn');
+            const qualitySlider = document.getElementById('qualitySlider');
+            const qualityValue = document.getElementById('qualityValue');
+            
+            // Resetear modal
+            imagePreview.style.display = 'none';
+            placeholderIcon.style.display = 'block';
+            selectImageBtn.style.display = 'block';
+            saveImageBtn.style.display = 'none';
+            qualitySlider.value = 70;
+            qualityValue.textContent = '70%';
+            imageQuality = 0.7;
+            
+            modal.style.display = 'flex';
+        }
+
+        // Cerrar modal
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            currentProductId = null;
+            selectedImage = null;
+        }
+
+        // Inicializar cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            // Añadir animación CSS para las partículas
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes moveSparkle {
+                    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+                    25% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) rotate(90deg); opacity: 1; }
+                    50% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) rotate(180deg); opacity: 0.7; }
+                    75% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) rotate(270deg); opacity: 1; }
+                    100% { transform: translate(0, 0) rotate(360deg); opacity: 0.7; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Limpiar imágenes antiguas si es necesario
+            cleanupOldImages();
+            
+            // Crear las partículas
+            createSparkles();
+            
+            // Renderizar productos
+            renderProducts();
+            
+            // Actualizar información de almacenamiento
+            updateStorageInfo();
+            
+            // Elementos del modal
+            const modal = document.getElementById('imageModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const selectImageBtn = document.getElementById('selectImageBtn');
+            const saveImageBtn = document.getElementById('saveImageBtn');
+            const imageUpload = document.getElementById('imageUpload');
+            const imagePreview = document.getElementById('imagePreview');
+            const placeholderIcon = document.getElementById('placeholderIcon');
+            const qualitySlider = document.getElementById('qualitySlider');
+            const qualityValue = document.getElementById('qualityValue');
+            
+            // Event listeners para el modal
+            closeModalBtn.addEventListener('click', closeImageModal);
+            cancelBtn.addEventListener('click', closeImageModal);
+            
+            // Control deslizante de calidad
+            qualitySlider.addEventListener('input', function() {
+                imageQuality = this.value / 100;
+                qualityValue.textContent = `${this.value}%`;
+            });
+            
+            // Cerrar modal al hacer clic fuera
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeImageModal();
+                }
+            });
+            
+            // Seleccionar imagen
+            selectImageBtn.addEventListener('click', () => {
+                imageUpload.click();
+            });
+            
+            // Subir imagen
+            imageUpload.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    // Verificar tamaño del archivo
+                    if (file.size > 10 * 1024 * 1024) { // 10MB
+                        alert("La imagen es demasiado grande. Por favor, selecciona una imagen menor a 10MB.");
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    
+                    reader.onload = async (e) => {
+                        selectedImage = e.target.result;
+                        
+                        // Mostrar vista previa comprimida
+                        const previewData = await compressImage(selectedImage, Math.min(imageQuality, 0.5), 400);
+                        imagePreview.src = previewData;
+                        imagePreview.style.display = 'block';
+                        placeholderIcon.style.display = 'none';
+                        selectImageBtn.style.display = 'none';
+                        saveImageBtn.style.display = 'block';
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Guardar imagen
+            saveImageBtn.addEventListener('click', async () => {
+                if (currentProductId && selectedImage) {
+                    saveImageBtn.disabled = true;
+                    saveImageBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Guardando...';
+                    
+                    // Guardar en localStorage con compresión
+                    const saved = await saveImageToStorage(currentProductId, selectedImage);
+                    
+                    if (saved) {
+                        // Actualizar la imagen en la página
+                        const productCard = document.querySelector(`.product-card[data-id="${currentProductId}"]`);
+                        if (productCard) {
+                            const img = productCard.querySelector('.product-img');
+                            const placeholder = productCard.querySelector('.default-img-placeholder');
+                            
+                            if (placeholder) {
+                                placeholder.remove();
+                            }
+                            
+                            // Cargar la versión comprimida para mostrar
+                            const compressedData = await compressImage(selectedImage, Math.min(imageQuality, 0.7), 600);
+                            img.src = compressedData;
+                            img.style.backgroundColor = 'transparent';
+                        }
+                        
+                        closeImageModal();
+                        alert('¡Imagen guardada exitosamente con compresión optimizada!');
+                    }
+                    
+                    saveImageBtn.disabled = false;
+                    saveImageBtn.innerHTML = 'Guardar Imagen';
+                }
+            });
+            
+            // Efecto hover en las tarjetas de producto
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest('.product-card')) {
+                    const card = e.target.closest('.product-card');
+                    const goldShine = document.createElement('div');
+                    goldShine.classList.add('gold-shine');
+                    goldShine.style.width = '150px';
+                    goldShine.style.height = '150px';
+                    goldShine.style.left = `${Math.random() * 80 + 10}%`;
+                    goldShine.style.top = `${Math.random() * 80 + 10}%`;
+                    goldShine.style.opacity = '0.5';
+                    goldShine.style.transition = 'opacity 0.5s ease';
+                    
+                    card.appendChild(goldShine);
+                    
+                    setTimeout(() => {
+                        goldShine.style.opacity = '0';
+                        setTimeout(() => {
+                            if (goldShine.parentNode) {
+                                goldShine.parentNode.removeChild(goldShine);
+                            }
+                        }, 500);
+                    }, 300);
+                }
+            });
+            
+            // Animación para el botón
+            const btn = document.querySelector('.btn');
+            if (btn) {
+                btn.addEventListener('mouseenter', function() {
+                    const sparkles = ['✨', '🌟', '⭐', '💫', '⚡'];
+                    for (let i = 0; i < 5; i++) {
+                        const spark = document.createElement('span');
+                        spark.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                        spark.style.position = 'absolute';
+                        spark.style.fontSize = '1.5rem';
+                        spark.style.left = `${Math.random() * 100}%`;
+                        spark.style.top = `${Math.random() * 100}%`;
+                        spark.style.opacity = '0';
+                        spark.style.animation = `sparkleFloat 1s ease-out forwards`;
+                        
+                        this.appendChild(spark);
+                        
+                        setTimeout(() => {
+                            spark.remove();
+                        }, 1000);
+                    }
+                });
+            }
+            
+            // Añadir animación CSS para las chispas del botón
+            const btnStyle = document.createElement('style');
+            btnStyle.textContent = `
+                @keyframes sparkleFloat {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(-50px) rotate(180deg); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(btnStyle);
+            
+            // Efecto de desplazamiento suave para los enlaces
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Destacar palabras clave en el texto principal
+            const heroText = document.querySelector('.hero p');
+            if (heroText) {
+                const originalText = heroText.innerHTML;
+                const highlightedText = originalText
+                    .replace(/robar miradas/g, '<span class="highlight">robar miradas</span>')
+                    .replace(/chicas cool/g, '<span class="highlight">chicas cool</span>')
+                    .replace(/brillar/g, '<span class="highlight">brillar</span>')
+                    .replace(/estilo único/g, '<span class="highlight">estilo único</span>');
+                heroText.innerHTML = highlightedText;
+            }
+        });
+    </script>
+</body>
+</html>
